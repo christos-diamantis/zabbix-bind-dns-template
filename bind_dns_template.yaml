@@ -1,0 +1,933 @@
+zabbix_export:
+  version: '7.4'
+  template_groups:
+    - uuid: a571c0d144b14fd4a87a9d9b2aa9fcd6
+      name: Templates/Applications
+  templates:
+    - uuid: 0b25e80bf8d44fe1bc3ae2a164c29234
+      template: 'BIND DNS by HTTP'
+      name: 'BIND DNS by HTTP'
+      description: |
+        This template is designed to gather metrics from BIND DNS metrics endpoint.
+        
+        Designed and maintained by Christos Diamantis
+         - cdiamantis@adaptera / christos.diamantis@outlook.com
+      vendor:
+        name: ChrisDiamantis
+        version: '7.0-1'
+      groups:
+        - name: Templates/Applications
+      items:
+        - uuid: d8f173de178946d787841fc5dc5c36c0
+          name: 'Queries A'
+          type: DEPENDENT
+          key: bind.queries.a
+          description: 'Rate of A record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.A
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: a-record
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: query
+        - uuid: bb96bb4bc84544c9881e9414a1c20deb
+          name: 'Queries AAAA'
+          type: DEPENDENT
+          key: bind.queries.aaaa
+          description: 'Rate of AAAA record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.AAAA
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: aaaa-record
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: query
+        - uuid: d3f8ee1bb8c645358eea72f31b034f49
+          name: 'Queries ANY'
+          type: DEPENDENT
+          key: bind.queries.ANY
+          description: 'Rate of ANY queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.ANY
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: any-record
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: query
+        - uuid: 21d29e8fdd714749bf7181c2bdf40d95
+          name: 'Queries AXFR'
+          type: DEPENDENT
+          key: bind.queries.axfr
+          description: 'Rate of AXFR queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.AXFR
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: axfr-record
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: query
+        - uuid: 4307a8433d65478588029d6d16c8b577
+          name: 'Queries CDNSKEY'
+          type: DEPENDENT
+          key: bind.queries.cdnskey
+          description: 'Rate of CDNSKEY record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.CDNSKEY
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: cdnskey-record
+            - tag: component
+              value: query
+        - uuid: 9c701b7777c94f5f869db79fe041d8bf
+          name: 'Queries CNAME'
+          type: DEPENDENT
+          key: bind.queries.cname
+          description: 'Rate of CNAME record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.CNAME
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: cname-record
+            - tag: component
+              value: query
+        - uuid: 1e66461907704bf9b975856644a2558f
+          name: 'Queries DNSKEY'
+          type: DEPENDENT
+          key: bind.queries.dnskey
+          description: 'Rate of DNSKEY record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.DNSKEY
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: dnskey-record
+            - tag: component
+              value: query
+        - uuid: 961937f4d9674791a8b33520c56bd8e8
+          name: 'Queries DS'
+          type: DEPENDENT
+          key: bind.queries.ds
+          description: 'Rate of DS record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.DS
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: ds-record
+            - tag: component
+              value: query
+        - uuid: 2acbc0cd4f4e4f2e8ea8a223345b48ae
+          name: 'Queries HTTPS'
+          type: DEPENDENT
+          key: bind.queries.https
+          description: 'Rate of HTTPS queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.HTTPS
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: https-record
+            - tag: component
+              value: query
+        - uuid: 53256b06727b433384f5853bc85c9428
+          name: 'Queries MX'
+          type: DEPENDENT
+          key: bind.queries.mx
+          description: 'Rate of MX record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.MX
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: mx-record
+            - tag: component
+              value: query
+        - uuid: d24c3a7a54ee4fda835f5732e651759a
+          name: 'Queries NS'
+          type: DEPENDENT
+          key: bind.queries.ns
+          description: 'Rate of NS record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.NS
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: ns-record
+            - tag: component
+              value: query
+        - uuid: dd6aa0b7b64846c1a69347457bb59fb4
+          name: 'Queries Others'
+          type: DEPENDENT
+          key: bind.queries.others
+          description: 'Rate of other record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.Others
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: other-record
+            - tag: component
+              value: query
+        - uuid: 41d708823e5a407a8b51eafc29aed8e6
+          name: 'Queries PTR'
+          type: DEPENDENT
+          key: bind.queries.ptr
+          description: 'Rate of PTR record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.PTR
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: ptr-record
+            - tag: component
+              value: query
+        - uuid: 535d2542e42a43a489c4d6c2d9a2f2e0
+          name: 'Queries AuthAns'
+          type: DEPENDENT
+          key: bind.queries.QryAuthAns
+          description: 'Rate of queries authoritatively answered'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.nsstats.QryAuthAns
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: authans-queries
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: nsstats
+        - uuid: 284dfda4c4b541fdbf34e4b6aebb784c
+          name: 'Queries Dropped'
+          type: DEPENDENT
+          key: bind.queries.QryDropped
+          description: 'Rate of dropped queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.nsstats.QryDropped
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: dropped-queries
+            - tag: component
+              value: nsstats
+        - uuid: 206131188aa7432492c82d893ba51a21
+          name: 'Queries Failure'
+          type: DEPENDENT
+          key: bind.queries.QryFailure
+          description: 'Rate of failed queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.nsstats.QryFailure
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: failed-queries
+            - tag: component
+              value: nsstats
+        - uuid: 9457ee92d6b34e0884ba0f9654f0bf3e
+          name: 'Queries NXDOMAIN'
+          type: DEPENDENT
+          key: bind.queries.QryNXDOMAIN
+          description: 'Rate of queries that returned NXDOMAIN'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.nsstats.QryNXDOMAIN
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: nsstats
+            - tag: component
+              value: nxdomain-queries
+        - uuid: 9a2caf32211240a48d5879979d7bcbc3
+          name: 'Queries Nxrrset'
+          type: DEPENDENT
+          key: bind.queries.QryNxrrset
+          description: 'Rate of queries that returned Nxrrset'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.nsstats.QryNxrrset
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: nsstats
+            - tag: component
+              value: nxrrset-queries
+        - uuid: bef79a0a75b5409295841e86ea71ee75
+          name: 'Queries Success'
+          type: DEPENDENT
+          key: bind.queries.QrySuccess
+          description: 'Rate of success queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.nsstats.QrySuccess
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: nsstats
+            - tag: component
+              value: success-queries
+        - uuid: f15fda4837be48b4a1fe7a6e753e0eb9
+          name: 'Queries TCP'
+          type: DEPENDENT
+          key: bind.queries.QryTCP
+          description: 'Rate of TCP queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.nsstats.QryTCP
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: nsstats
+            - tag: component
+              value: tcp-queries
+        - uuid: b2f2b88d510240ba8519a95833454ba9
+          name: 'Queries UDP'
+          type: DEPENDENT
+          key: bind.queries.QryUDP
+          description: 'Rate of UDP queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.nsstats.QryUDP
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: nsstats
+            - tag: component
+              value: udp-queries
+        - uuid: f5456eb558eb49c3aa4932d89ffb8fca
+          name: 'Queries Requestv4'
+          type: DEPENDENT
+          key: bind.queries.Requestv4
+          description: 'Rate of IPv4 requests received'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.nsstats.Requestv4
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: nsstats
+            - tag: component
+              value: requests-v4-queries
+        - uuid: 8ce6737c00584916941fc16da1c93588
+          name: 'Queries Requestv6'
+          type: DEPENDENT
+          key: bind.queries.Requestv6
+          description: 'Rate of IPv6 requests received'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.nsstats.Requestv6
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: nsstats
+            - tag: component
+              value: requests-v6-queries
+        - uuid: 92b1bfad0a2e4f4c8e369f81a8f02267
+          name: 'Queries RRSIG'
+          type: DEPENDENT
+          key: bind.queries.rrsig
+          description: 'Rate of RRSIG record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.RRSIG
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: query
+            - tag: component
+              value: rrsig-record
+        - uuid: 454ebc0d594e415baa344d5cd16beb27
+          name: 'Queries SOA'
+          type: DEPENDENT
+          key: bind.queries.soa
+          description: 'Rate of SOA record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.SOA
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: query
+            - tag: component
+              value: soa-records
+        - uuid: 39816441a7b24f0ba9fe7c2712cbb37c
+          name: 'Queries SPF'
+          type: DEPENDENT
+          key: bind.queries.spf
+          description: 'Rate of SPF record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.SPF
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: query
+            - tag: component
+              value: spf-record
+        - uuid: ffa17dde365f440885ce13ac30fcd62a
+          name: 'Queries SRV'
+          type: DEPENDENT
+          key: bind.queries.srv
+          description: 'Rate of SRV record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.SRV
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: query
+            - tag: component
+              value: srv-record
+        - uuid: 7038830300ed4575bfb03c5a3b9aa767
+          name: 'Queries TLSA'
+          type: DEPENDENT
+          key: bind.queries.tlsa
+          description: 'Rate of TLSA record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.TLSA
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: query
+            - tag: component
+              value: tlsa-record
+        - uuid: 74fead404804494885d3e1b83fc8ba2b
+          name: 'Queries TXT'
+          type: DEPENDENT
+          key: bind.queries.txt
+          description: 'Rate of TXT record queries'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.qtypes.TXT
+              error_handler: DISCARD_VALUE
+            - type: CHANGE_PER_SECOND
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: bind.stats.get
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: query
+            - tag: component
+              value: txt-record
+        - uuid: b4ac0aac562c429380bc07fa33c42fa2
+          name: 'Get BIND stats'
+          type: HTTP_AGENT
+          key: bind.stats.get
+          delay: 20s
+          history: '0'
+          value_type: TEXT
+          description: 'Gets raw statistics from BIND JSON endpoint'
+          url: '{$BIND_STAT_URL}'
+          tags:
+            - tag: component
+              value: raw
+        - uuid: 080dd0ae255d4a2e9cd4aaa5f1d69b26
+          name: 'BIND Port status'
+          key: 'net.tcp.service[tcp,{HOST.HOST},{$BIND_PORT}]'
+          history: 30d
+          trends: '0'
+          description: 'Gets the remote status of BIND port'
+          valuemap:
+            name: 'Service state'
+          tags:
+            - tag: component
+              value: bind-dns
+            - tag: component
+              value: health
+            - tag: component
+              value: network
+          triggers:
+            - uuid: d0eb12aba0e24fa8a3023dcf5d18a4d8
+              expression: 'max(/BIND DNS by HTTP/net.tcp.service[tcp,{HOST.HOST},{$BIND_PORT}],3m)=0'
+              name: 'BIND port is down'
+              event_name: 'BIND port is down (not up for 3m)'
+              priority: HIGH
+              tags:
+                - tag: scope
+                  value: availability
+      tags:
+        - tag: class
+          value: application
+        - tag: target
+          value: bind
+      macros:
+        - macro: '{$BIND_PORT}'
+          value: '53'
+        - macro: '{$BIND_STAT_URL}'
+          value: 'http://127.0.0.1:8053/json'
+      dashboards:
+        - uuid: 0813b189ef9a4bf59aa134d5ba82bb84
+          name: 'BIND DNS statistics'
+          pages:
+            - widgets:
+                - type: graph
+                  width: '36'
+                  height: '8'
+                  fields:
+                    - type: GRAPH
+                      name: graphid.0
+                      value:
+                        host: 'BIND DNS by HTTP'
+                        name: 'Queries by record type'
+                    - type: STRING
+                      name: reference
+                      value: AAAAA
+                - type: graph
+                  'y': '8'
+                  width: '36'
+                  height: '6'
+                  fields:
+                    - type: GRAPH
+                      name: graphid.0
+                      value:
+                        host: 'BIND DNS by HTTP'
+                        name: 'Queries by protocol'
+                    - type: STRING
+                      name: reference
+                      value: AAAAB
+                - type: graph
+                  x: '36'
+                  width: '36'
+                  height: '5'
+                  fields:
+                    - type: GRAPH
+                      name: graphid.0
+                      value:
+                        host: 'BIND DNS by HTTP'
+                        name: 'Queries by response'
+                    - type: STRING
+                      name: reference
+                      value: AAAAC
+                - type: graph
+                  x: '36'
+                  'y': '5'
+                  width: '36'
+                  height: '3'
+                  fields:
+                    - type: GRAPH
+                      name: graphid.0
+                      value:
+                        host: 'BIND DNS by HTTP'
+                        name: 'Port 53 status'
+                    - type: STRING
+                      name: reference
+                      value: AAAAD
+                - type: graph
+                  x: '36'
+                  'y': '8'
+                  width: '36'
+                  height: '6'
+                  fields:
+                    - type: GRAPH
+                      name: graphid.0
+                      value:
+                        host: 'BIND DNS by HTTP'
+                        name: 'Queries by IP version'
+                    - type: STRING
+                      name: reference
+                      value: AAAAE
+      valuemaps:
+        - uuid: 657c259696054d2692cfec78bf1711a5
+          name: 'Service state'
+          mappings:
+            - value: '0'
+              newvalue: Down
+            - value: '1'
+              newvalue: Up
+  graphs:
+    - uuid: 25593d5ed2124dccbb590cc42bb4063b
+      name: 'Port 53 status'
+      graph_items:
+        - color: 1A7C11
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: 'net.tcp.service[tcp,{HOST.HOST},{$BIND_PORT}]'
+    - uuid: 52846ea303b6445c9d7df2cf63706dbe
+      name: 'Queries by IP version'
+      graph_items:
+        - color: 1A7C11
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.Requestv4
+        - sortorder: '1'
+          color: 0040FF
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.Requestv6
+    - uuid: 08b6f90d7bde4f0ea1c48f3564131553
+      name: 'Queries by protocol'
+      graph_items:
+        - color: 1A7C11
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.QryTCP
+        - sortorder: '1'
+          color: '274482'
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.QryUDP
+    - uuid: 6ca443fdd0a54f96a01ba3c45bdb6c56
+      name: 'Queries by record type'
+      graph_items:
+        - color: 1A7C11
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.a
+        - sortorder: '1'
+          color: '274482'
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.aaaa
+        - sortorder: '3'
+          color: 2774A4
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.axfr
+        - sortorder: '4'
+          color: A54F10
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.cdnskey
+        - sortorder: '5'
+          color: FC6EA3
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.cname
+        - sortorder: '6'
+          color: 6C59DC
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.dnskey
+        - sortorder: '7'
+          color: AC8C14
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.ds
+        - sortorder: '8'
+          color: 611F27
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.https
+        - sortorder: '9'
+          color: F230E0
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.mx
+        - sortorder: '10'
+          color: 5CCD18
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.ns
+        - sortorder: '11'
+          color: BB2A02
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.others
+        - sortorder: '12'
+          color: 5A2B57
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.ptr
+        - sortorder: '13'
+          color: 89ABF8
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.rrsig
+        - sortorder: '14'
+          color: 7EC25C
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.soa
+        - sortorder: '15'
+          color: 2B5429
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.spf
+        - sortorder: '16'
+          color: 8048B4
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.tlsa
+        - sortorder: '17'
+          color: FD5434
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.txt
+        - sortorder: '18'
+          color: 790E1F
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.srv
+    - uuid: 99c6cf3bc7e8481093ecc69e4b04b797
+      name: 'Queries by response'
+      graph_items:
+        - color: 546E7A
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.QryDropped
+        - sortorder: '1'
+          color: FF0000
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.QryFailure
+        - sortorder: '2'
+          color: FF6F00
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.QryNXDOMAIN
+        - sortorder: '3'
+          color: 2774A4
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.QryNxrrset
+        - sortorder: '4'
+          color: 43A047
+          calc_fnc: ALL
+          item:
+            host: 'BIND DNS by HTTP'
+            key: bind.queries.QrySuccess
