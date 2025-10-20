@@ -39,7 +39,7 @@ There are no discovery rules.
 |Name|Description|Type|Key and additional info|
 |----|-----------|----|----|
 |Get BIND stats|<p>Gets raw statistics from BIND JSON endpoint</p>|`HTTP agent`|bind.stats.get|
-|Port 53 BIND |<p>Gets the remote status of port 53 on BIND</p>|`Zabbix agent`|net.tcp.service[tcp,{HOST.HOST},53]|
+|BIND Port status|<p>Gets the remote status of BIND port</p>|`Zabbix agent`|net.tcp.service[tcp,{HOST.HOST},{$BIND_PORT}]|
 |Queries A|<p>Rate of A record queries</p>|`Dependent item`|bind.queries.a|
 |Queries AAAA|<p>Rate of AAAA record queries</p>|`Dependent item`|bind.queries.aaaa|
 |Queries ANY|<p>Rate of ANY queries</p>|`Dependent item`|bind.queries.ANY|
@@ -74,7 +74,7 @@ There are no discovery rules.
 
 |Name|Description|Expression|Priority|
 |----|-----------|----------|--------|
-|BIND port is down|<p>Bind port is not responding for 3 consecutive minutes</p>|<p>**Expression**: max(/ADAPTERA - BIND DNS by HTTP/net.tcp.service[tcp,{HOST.HOST},{$BIND_PORT}],3m)=0</p>|high|
+|BIND port is down|<p>Bind port is not responding for 3 consecutive minutes</p>|<p>**Expression**: max(/BIND DNS by HTTP/net.tcp.service[tcp,{HOST.HOST},{$BIND_PORT}],3m)=0</p>|high|
 
 ## References
 
